@@ -7,9 +7,12 @@ Usage:  python3 generate_guide_pdf.py
 Output: pdfs/overtime-management-guide.pdf  (deploy to /pdfs/ in repo root)
 
 Created:      2026-04-23
-Last Updated: 2026-04-30
+Last Updated: 2026-12-08
 
 CHANGE LOG:
+    2026-12-08 — First pull quote attribution changed to Ethan Franklin (a partner has retired;
+                 same change as the web page). The published PDF was corrected in place the
+                 same day, so it already matches this script.
     2026-04-23 — Initial build. Overtime Management Guide.
                  Cover page + 8 content pages. Branded header/footer every page.
     2026-04-29 — Multiple fixes per design review:
@@ -638,7 +641,7 @@ def build_story(styles):
     story.append(build_pull_quote(
         "The key to managing overtime isn't eliminating it — it's understanding who values "
         "it most and building your strategy around them.",
-        "Dan Capshaw, Shiftwork Solutions",
+        "Ethan Franklin, Shiftwork Solutions",
         styles))
     story.append(Spacer(1, 8))
     story.append(HR())

@@ -3,20 +3,26 @@
   Shiftwork Solutions LLC — Homepage
   File: index.html
   Created: March 31, 2026
-  Last updated: December 1, 2026
+  Last updated: December 8, 2026
   Author: Claude for Jim @ Shiftwork Solutions LLC
 
   CHANGE LOG:
+    2026-12-08 — TEAM: a partner has retired and is no longer shown. Team section now has two cards (grid set to
+                 two columns, centered, max-width 760px; mobile rules unchanged) and its heading reads "Partner-
+                 Led. Deep Expertise from Day One." Jim's card and schema description reworded ("helped build the
+                 firm's analytical tools"). Organization schema: retired partner's Person node removed,
+                 numberOfEmployees 3 to 2. Earlier notes in this comment were edited so they no longer name the
+                 retired partner.
     2026-12-01 — Footer "Take the Free Assessment" button now links to the shift-work.com address instead of the
                  www address (same page; one address site-wide). Nothing visible changed.
     2026-10-14 — SCHEMA ONLY: added LinkedIn sameAs to 3 partner Person entries (Jim:
-                 linkedin.com/in/shiftwork, Dan: /in/dan-capshaw-20108520, Ethan: /in/ethanfranklin)
+                 linkedin.com/in/shiftwork, Ethan: /in/ethanfranklin)
                  so search engines and AI can confirm each partner's identity. Nothing visible changed.
     2026-10-13 — GEO/ENTITY CLEANUP (Phase 1 of the SEO+GEO audit). Changed: sameAs, schema, team card.
                  Firm schema nodes now share @id https://shift-work.com/#organization and partner
-                 Person nodes share @id /our_team/#jim|#dan|#ethan so engines read one entity each.
+                 Person nodes share @id /our_team/#jim|#ethan so engines read one entity each.
                  Facts aligned per Jim (2026-10-13): founded 1992; Jim = Founder & Senior Consultant;
-                 Dan and Ethan = Senior Consultant; MBA school = NEOMA Business School, Rouen.
+                 Ethan = Senior Consultant; MBA school = NEOMA Business School, Rouen.
                  No layout, styling, links, tracking or other copy changed.
     2026-09-16 — THIRD BLOCK (#challenges / .problems) LIGHT-GROUND RESTYLE. FORMAT ONLY:
                  no copy, markup, heading levels, links, tracking or schema were touched.
@@ -105,12 +111,12 @@
     2026-09-07 — (v23.7) TEAM CARD, Jim Dillingham — ATTRIBUTION CORRECTION. v23.5 said "He
                  created the firm's analytical tools", which over-credits Jim. Correct position,
                  per Erika: the analysis, scheduling and survey tools were an ORGANIC JOINT
-                 development by Jim AND Dan, who also built and maintain the benchmarking database.
-                 The AI tools are Jim's alone. Card now reads "He and Dan built the firm's
+                 development by the partners, who also built and maintain the benchmarking database.
+                 The AI tools are Jim's alone. Card now reads "He and a partner built the firm's
                  analytical tools; Jim leads its AI work." Person schema updated to match.
                  The tools credit appears ONCE on this page, on Jim's card: the three cards sit
-                 side by side, so repeating it on Dan's card reads as a copy-paste error rather
-                 than shared credit. Dan is named, so he is credited. On /our_team/, where the
+                 side by side, so repeating it on a retired partner's card reads as a copy-paste error rather
+                 than shared credit. a retired partner is named, so he is credited. On /our_team/, where the
                  bios are read as separate paragraphs, the fuller version appears in Jim's.
     2026-09-03 — (v23.6) TITLE, Jim Dillingham: "Partner & Senior Consultant" -> "Founder &
                  Senior Consultant" on the team card, and jobTitle in the Person schema to match.
@@ -127,10 +133,10 @@
                  tools. New text: "Former Naval officer, workforce strategist, and speaker. Jim
                  brings a systems view and a people-centered approach to workforce change. He
                  created the firm's analytical tools and leads its AI training initiatives."
-                 31 words, level with Ethan's card and close to Dan's 27, so no partner's card reads
+                 31 words, level with Ethan's card and close to a retired partner's 27, so no partner's card reads
                  as the heavy one. Person schema updated to match.
                  ACCURACY NOTE for future edits: Jim built the firm's analytical tools; the
-                 benchmarking tool specifically was built and is maintained by Jim AND Dan. Erika's
+                 benchmarking tool specifically was built and is maintained by the partners. Erika's
                  instruction is that the distinction is not worth drawing for a homepage audience,
                  hence the collective "the firm's analytical tools" on Jim's card. What matters is
                  that ETHAN IS NOT THE AUTHOR OF ANY OF THEM — see v23.4.
@@ -418,7 +424,7 @@
     "foundingDate": "1992",
     "numberOfEmployees": {
       "@type": "QuantitativeValue",
-      "value": 3
+      "value": 2
     },
     "areaServed": {
       "@type": "Country",
@@ -492,23 +498,11 @@
         "@type": "Person",
         "name": "Jim Dillingham",
         "jobTitle": "Founder and Senior Consultant",
-        "description": "Former Naval officer, workforce strategist, and speaker. Brings a systems view and a people-centered approach to workforce change. Built the firm's analytical tools with Dan Capshaw; leads its AI work.",
+        "description": "Former Naval officer, workforce strategist, and speaker. Brings a systems view and a people-centered approach to workforce change. Helped build the firm's analytical tools; leads its AI work.",
         "alumniOf": [
           {"@type": "EducationalOrganization", "name": "United States Naval Academy"},
           {"@type": "EducationalOrganization", "name": "Purdue University"},
           {"@type": "EducationalOrganization", "name": "NEOMA Business School, Rouen"}
-        ]
-      },
-      {
-        "@id": "https://shift-work.com/our_team/#dan",
-        "sameAs": "https://www.linkedin.com/in/dan-capshaw-20108520/",
-        "@type": "Person",
-        "name": "Dan Capshaw",
-        "jobTitle": "Senior Consultant",
-        "description": "Chemical engineer and Lean Six Sigma Black Belt. Brings operational rigor to every engagement, with experience spanning submarine engineering, pharmaceutical manufacturing, and complex 24/7 operations.",
-        "alumniOf": [
-          {"@type": "EducationalOrganization", "name": "Johns Hopkins University"},
-          {"@type": "EducationalOrganization", "name": "UC Berkeley Haas School of Business"}
         ]
       },
       {
@@ -926,7 +920,7 @@
     .cn-15{font-family:'Lora',serif;font-weight:700;color:#003333;}
     .cn-16{font-family:'Libre Baskerville',serif;font-weight:700;color:#4a0d00;}
     .team{background:var(--white);padding-bottom:48px;}
-    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;}
+    .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin:48px auto 0;max-width:760px;}
     .team-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:none;overflow:hidden;text-align:center;padding:0 0 24px;display:flex;flex-direction:column;position:relative;}
     .team-card-top{background:var(--light-grey);padding:32px 24px 0;margin-bottom:0;height:137px;flex-shrink:0;}
     .team-card-bottom{padding:70px 24px 0;background:var(--white);display:flex;flex-direction:column;flex:1;margin-top:0;}
@@ -1352,7 +1346,7 @@
 <section class="section team" id="team">
   <div class="section-inner" style="text-align:center;">
     <div class="section-label">Our Team</div>
-    <div class="section-heading">Three Partners. Deep Expertise from Day One.</div>
+    <div class="section-heading">Partner-Led. Deep Expertise from Day One.</div>
     <div class="section-sub center">Every engagement is led by a partner. Senior expertise from kickoff through implementation.</div>
     <div class="team-grid">
       <div class="team-card">
@@ -1360,15 +1354,7 @@
         <div class="team-card-bottom">
           <h3>Jim Dillingham</h3>
           <div class="team-role">Founder &amp; Senior Consultant</div>
-          <p class="team-bio">Former Naval officer, workforce strategist, and speaker. Jim brings a systems view and a people-centered approach to workforce change. He and Dan built the firm&rsquo;s analytical tools; Jim leads its AI work.</p>
-        </div>
-      </div>
-      <div class="team-card">
-        <div class="team-card-top"><a href="/our_team/" aria-label="Meet our team"><div class="team-avatar"><img src="/images/dan.jpg" alt="Dan Capshaw, Partner at Shiftwork Solutions" onerror="var p=this.parentElement; this.remove(); p.textContent='DC';"></div></a></div>
-        <div class="team-card-bottom">
-          <h3>Dan Capshaw</h3>
-          <div class="team-role">Senior Consultant</div>
-          <p class="team-bio">Chemical engineer and Lean Six Sigma Black Belt. Dan brings operational rigor to every engagement &mdash; with experience spanning submarine engineering, pharmaceutical manufacturing, and complex 24/7 operations.</p>
+          <p class="team-bio">Former Naval officer, workforce strategist, and speaker. Jim brings a systems view and a people-centered approach to workforce change. He helped build the firm&rsquo;s analytical tools and leads its AI work.</p>
         </div>
       </div>
       <div class="team-card">
