@@ -5,9 +5,20 @@
   URL: /resources/
 
   Created:      2026-04-03
-  Last Updated: 2026-12-08
+  Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 — NEW SECTION "Schedule Patterns and Examples" between Complete Guides and Focused Articles.
+                 Why: the hub linked to none of the 12 schedule pages (8/10/12-hour, 6-day, weekend crews,
+                 DuPont, 2-2-3, 4-on/4-off, Southern Swing, fixed vs. rotating, worst shift, and the new
+                 manufacturing examples page), which earn most of the site's search clicks. Jim chose a
+                 section over a single card ("option 2") on 2026-12-15.
+                 Added: one <section class="patterns-section"> with 12 text tiles (no images), its own
+                 .patterns-* / .pattern-tile* CSS at the end of the style block (with its own 960px and
+                 480px rules), and the 12 pages appended to CollectionPage hasPart.
+                 Not changed: the starting-point picker and its script data, the guide cards, both
+                 carousels, nav, footer, tracking. Tile text is navy on white (never blue on blue).
+                 Still not on the hub: /resources/ai-on-the-plant-floor/ (trending carousel; separate step).
     2026-12-08 — Earlier notes in this comment were edited so they no longer name the retired partner. Nothing
                  visible changed.
     2026-12-01 — Footer "Take the Free Assessment" button now links to the shift-work.com address instead of the
@@ -185,7 +196,19 @@
       {"@type": "Article", "name": "Shift Work Best Practices", "url": "https://shift-work.com/resources/shift-work-best-practices/"},
       {"@type": "Article", "name": "Managing Absenteeism and Coverage Gaps", "url": "https://shift-work.com/resources/absenteeism-relief-coverage-management/"},
      {"@type": "Article", "name": "Shift Work Policies: Pay, Time-Off and Compliance", "url": "https://shift-work.com/resources/shift-work-policies-guide/"},
-      {"@type": "Article", "name": "Shiftworker Health: Sleep, Circadian Rhythms and Lifestyle", "url": "https://shift-work.com/resources/shiftworker-health/"}
+      {"@type": "Article", "name": "Shiftworker Health: Sleep, Circadian Rhythms and Lifestyle", "url": "https://shift-work.com/resources/shiftworker-health/"},
+      {"@type": "Article", "name": "Manufacturing Shift Schedule Examples", "url": "https://shift-work.com/resources/manufacturing-shift-schedule-examples/"},
+      {"@type": "Article", "name": "12-Hour Shift Schedules for 24/7 Operations", "url": "https://shift-work.com/resources/12-hour-shift-schedules/"},
+      {"@type": "Article", "name": "8-Hour Shift Schedules for 24/7 Operations", "url": "https://shift-work.com/resources/8-hour-shift-schedules/"},
+      {"@type": "Article", "name": "10-Hour Shift Schedules: How They Work and Where They Fit", "url": "https://shift-work.com/resources/10-hour-shift-schedules/"},
+      {"@type": "Article", "name": "6-Day Shift Schedules for Semi-Continuous Operations", "url": "https://shift-work.com/resources/6-day-shift-schedules/"},
+      {"@type": "Article", "name": "Weekend Crews: Do Weekend-Only Shifts Work?", "url": "https://shift-work.com/resources/weekend-crew-schedules/"},
+      {"@type": "Article", "name": "The DuPont Schedule: How It Works, Pros and Cons", "url": "https://shift-work.com/resources/dupont-schedule/"},
+      {"@type": "Article", "name": "The 2-2-3 Schedule: How It Works, Pros and Cons", "url": "https://shift-work.com/resources/2-2-3-schedule/"},
+      {"@type": "Article", "name": "The 4-on/4-off Schedule: How It Works, Pros and Cons", "url": "https://shift-work.com/resources/4-on-4-off-schedule/"},
+      {"@type": "Article", "name": "The Southern Swing Schedule: How It Works, Pros and Cons", "url": "https://shift-work.com/resources/southern-swing-schedule/"},
+      {"@type": "Article", "name": "Fixed vs. Rotating Shifts: Which Is Better?", "url": "https://shift-work.com/resources/fixed-vs-rotating-shifts/"},
+      {"@type": "Article", "name": "What Is the Worst Shift to Work?", "url": "https://shift-work.com/resources/worst-shift-to-work/"}
     ]
   }
   </script>
@@ -424,6 +447,19 @@
       .bridge-stripe{padding:22px 16px;}
       .footer-prefooter{padding:24px 16px;}
     }
+    /* SCHEDULE PATTERNS AND EXAMPLES section (added 2026-12-15). Self-contained: no existing rule changed. */
+    .patterns-section{padding:56px var(--page-pad) 60px;background:var(--white);border-top:1px solid var(--border-med)}
+    .patterns-inner{max-width:var(--max-width);margin:0 auto}
+    .patterns-header{margin-bottom:28px}
+    .patterns-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .pattern-tile{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--border-med);border-left:4px solid var(--navy);border-radius:6px;padding:16px 16px 14px;text-decoration:none;transition:all .2s ease}
+    .pattern-tile:hover{border-left-color:var(--orange);box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+    .pattern-tile-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+    .pattern-tile-title{font-size:15px;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:6px}
+    .pattern-tile-desc{font-size:13px;color:var(--muted);line-height:1.55}
+    .pattern-tile:hover .pattern-tile-title{color:var(--hover-blue);text-decoration:underline;text-underline-offset:2px}
+    @media(max-width:960px){.patterns-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:480px){.patterns-section{padding:36px 16px 40px}.patterns-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -542,6 +578,29 @@
       <div class="guide-cta-top"><span class="guide-cta-label">Free Consultation</span></div>
       <div class="guide-cta-body"><div class="guide-cta-title">Talk to a Shift Work Expert</div><div class="guide-cta-desc">Not sure where to start? Book a free conversation with our consulting team. No pitch — just a focused discussion of your operation.</div><span class="guide-cta-btn">Book a Free Meeting &#x2192;</span></div>
     </a>
+  </div>
+</div></section>
+
+<!-- SCHEDULE PATTERNS AND EXAMPLES: 12 text tiles (added 2026-12-15) -->
+<section class="patterns-section"><div class="patterns-inner">
+  <div class="patterns-header">
+    <div class="section-eyebrow">Schedules Compared</div>
+    <div class="accent-heading">Schedule Patterns and Examples</div>
+    <p class="section-sub">How the common shift schedules work, shown day by day, with the trade-offs of each.</p>
+  </div>
+  <div class="patterns-grid">
+    <a href="/resources/manufacturing-shift-schedule-examples/" class="pattern-tile"><span class="pattern-tile-tag">Start here</span><div class="pattern-tile-title">Manufacturing Shift Schedule Examples</div><div class="pattern-tile-desc">Five-, six- and seven-day plants, with the common 8-, 10- and 12-hour schedules shown day by day.</div></a>
+    <a href="/resources/12-hour-shift-schedules/" class="pattern-tile"><span class="pattern-tile-tag">Shift length</span><div class="pattern-tile-title">12-Hour Shift Schedules</div><div class="pattern-tile-desc">Four crews, a 42-hour average, and how the common patterns compare.</div></a>
+    <a href="/resources/8-hour-shift-schedules/" class="pattern-tile"><span class="pattern-tile-tag">Shift length</span><div class="pattern-tile-title">8-Hour Shift Schedules</div><div class="pattern-tile-desc">Three shifts a day, seven days a week: the crew math, rotating and fixed.</div></a>
+    <a href="/resources/10-hour-shift-schedules/" class="pattern-tile"><span class="pattern-tile-tag">Shift length</span><div class="pattern-tile-title">10-Hour Shift Schedules</div><div class="pattern-tile-desc">The 4-10 week, and why 10-hour shifts overlap around the clock.</div></a>
+    <a href="/resources/6-day-shift-schedules/" class="pattern-tile"><span class="pattern-tile-tag">Days covered</span><div class="pattern-tile-title">6-Day Shift Schedules</div><div class="pattern-tile-desc">Saturday as overtime or a fourth crew, and whether six days is enough.</div></a>
+    <a href="/resources/weekend-crew-schedules/" class="pattern-tile"><span class="pattern-tile-tag">Days covered</span><div class="pattern-tile-title">Weekend Crews</div><div class="pattern-tile-desc">Why weekend-only shifts rarely last, and what holds up better.</div></a>
+    <a href="/resources/dupont-schedule/" class="pattern-tile"><span class="pattern-tile-tag">Pattern</span><div class="pattern-tile-title">The DuPont Schedule</div><div class="pattern-tile-desc">A 28-day, 12-hour rotation with seven days off in a row.</div></a>
+    <a href="/resources/2-2-3-schedule/" class="pattern-tile"><span class="pattern-tile-tag">Pattern</span><div class="pattern-tile-title">The 2-2-3 Schedule</div><div class="pattern-tile-desc">A 14-day, 12-hour pattern with every other weekend off.</div></a>
+    <a href="/resources/4-on-4-off-schedule/" class="pattern-tile"><span class="pattern-tile-tag">Pattern</span><div class="pattern-tile-title">The 4-on/4-off Schedule</div><div class="pattern-tile-desc">Four 12-hour shifts on, four days off, over and over.</div></a>
+    <a href="/resources/southern-swing-schedule/" class="pattern-tile"><span class="pattern-tile-tag">Pattern</span><div class="pattern-tile-title">The Southern Swing Schedule</div><div class="pattern-tile-desc">An 8-hour rotation through days, evenings and nights.</div></a>
+    <a href="/resources/fixed-vs-rotating-shifts/" class="pattern-tile"><span class="pattern-tile-tag">Decision</span><div class="pattern-tile-title">Fixed vs. Rotating Shifts</div><div class="pattern-tile-desc">What shift workers prefer, and when rotation still makes sense.</div></a>
+    <a href="/resources/worst-shift-to-work/" class="pattern-tile"><span class="pattern-tile-tag">Decision</span><div class="pattern-tile-title">What Is the Worst Shift to Work?</div><div class="pattern-tile-desc">Nights, evenings and rotating shifts compared from survey data.</div></a>
   </div>
 </div></section>
 
