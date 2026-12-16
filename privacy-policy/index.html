@@ -2,9 +2,13 @@
   privacy-policy/index.html
   Shiftwork Solutions LLC — Privacy Policy
   Created: 2026-04-28
-  Last Updated: 2026-12-15
+  Last Updated: 2026-12-16
 
   CHANGE LOG:
+    2026-12-16 — NAV FIT FIX, boundary correction: the compact bar now starts at 768.02px (was 769px), closing a 1px gap
+                 that displays scaled to 125% could land in. BOOKING LINK: "Book a Free Meeting" in the top bar now
+                 goes to the Outlook booking page used on every other page (was go.oncehub.com), per Jim 2026-12-16.
+                 Not changed: the policy text that names scheduling providers.
     2026-12-15 — NAV FIT FIX: the "Book a Free Meeting" button no longer runs off the right edge between 641 and
                  about 960px (compact bar 769 to 1040px, menu button at 768px and below). PHONE MENU: the menu
                  button had no script, so it did nothing; it now opens the menu (ids mobileToggle / navLinks,
@@ -50,7 +54,7 @@
   NAV SYSTEM: B (.site-nav / .nav-links / .nav-cta-btn — sticky 56px)
   HERO IMAGE: none — plain navy hero band
   DESIGN CONSTANTS: navy #1F4E79, orange #E8610A, gold #EEAE26, max-width 860px
-  BOOKING URL: https://go.oncehub.com/ShiftworkSolutionsLLC?ismsaljsauthenabled=true
+  BOOKING URL: https://outlook.office365.com/book/ShiftworkSolutionsLLC2@shift-work.com/?ismsaljsauthenabled=true
 
   I did no harm, and this file is not truncated
 -->
@@ -200,7 +204,7 @@
        no script behind it, so the menu could not be opened. Additive overrides only. Compact bar (no logo
        text) 769 to 1040px; menu button 768px and below, now working (ids on the button and list, script
        at the end of the page). */
-    @media(min-width:769px) and (max-width:1040px){.nav-logo-text{display:none}.nav-inner{gap:14px}.nav-links{margin-left:0}.nav-links a{padding:6px 7px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:768.02px) and (max-width:1040px){.nav-logo-text{display:none}.nav-inner{gap:14px}.nav-links{margin-left:0}.nav-links a{padding:6px 7px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
     @media(max-width:768px){.nav-links{display:none;margin-left:0}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-links a{display:block;font-size:16px;padding:12px 20px}}
   </style>
 </head>
@@ -225,7 +229,7 @@
       <li><a href="/contact/">Contact</a></li>
     </ul>
     <div class="nav-cta-wrap">
-      <a href="https://go.oncehub.com/ShiftworkSolutionsLLC?ismsaljsauthenabled=true" class="nav-cta-btn" target="_blank" rel="noopener">Book a Free Meeting</a>
+      <a href="https://outlook.office365.com/book/ShiftworkSolutionsLLC2@shift-work.com/?ismsaljsauthenabled=true" class="nav-cta-btn" target="_blank" rel="noopener">Book a Free Meeting</a>
     </div>
     <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>

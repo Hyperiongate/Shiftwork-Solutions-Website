@@ -5,12 +5,15 @@
   URL: /newsletter/
 
   Created: April 2, 2026
-  Last updated: 2026-12-08
+  Last updated: 2026-12-16
 
   FORM BACKEND:
       POST https://ai-swarm-orchestrator.onrender.com/api/newsletter/subscribe
 
   CHANGE LOG:
+    2026-12-16 — FOOTER FIT FIX: on tablet-width screens (just above the width where this footer stacks, up to
+                 900px) the three footer buttons did not fit and the page scrolled sideways. Button text now wraps
+                 and the columns tighten in that range only. One rule added at the end of the style block.
     2026-12-08 — Earlier notes in this comment were edited so they no longer name the retired partner. Nothing
                  visible changed.
     2026-12-01 — Footer "Take the Free Assessment" button now links to the shift-work.com address instead of the
@@ -317,6 +320,10 @@
       .engage-nl-input{min-width:0;width:100%;}
       .engage-nl-btn{width:100%;}
     }
+    /* FOOTER FIT FIX (2026-12-16): from just above 640px (where this footer stacks) up to 900px wide, the three footer
+       buttons did not fit their columns and the page scrolled sideways. In that range the columns may now
+       shrink, the button text may wrap, and the column padding is 16px. Additive; no earlier rule edited. */
+    @media(min-width:640.02px) and (max-width:900px){.footer-cta-1,.footer-cta-2,.footer-cta-3{min-width:0}.footer-cta-btn{white-space:normal;text-align:center}.footer-col,.footer-cta-1,.footer-cta-2,.footer-cta-3{padding-left:16px;padding-right:16px}.footer-col-1,.footer-cta-1{padding-left:0}.footer-col-3,.footer-cta-3{padding-right:0}}
   </style>
 </head>
 <body>

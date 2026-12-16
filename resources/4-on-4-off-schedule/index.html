@@ -3,9 +3,16 @@
   resources/4-on-4-off-schedule/index.html
   Shiftwork Solutions LLC: 4-on/4-off Schedule (schedule pattern page)
   URL: /resources/4-on-4-off-schedule/
-  Created: 2026-10-15 | Last Updated: 2026-12-15
+  Created: 2026-10-15 | Last Updated: 2026-12-16
 
   CHANGE LOG:
+    2026-12-16 — NAV FIT FIX, boundary correction: the three screen-width steps added on 2026-12-15 now start at
+                 640.02, 768.02 and 1023.02px (were 641, 769 and 1024px). On displays scaled to 125% a window can be
+                 a fraction of a pixel wide of a whole number, and in that 1px gap no step applied, so the full-size
+                 menu overflowed. Three numbers changed inside the NAV FIT FIX block; nothing else.
+    2026-12-16 — FOOTER FIT FIX: on tablet-width screens (just above the width where this footer stacks, up to
+                 900px) the three footer buttons did not fit and the page scrolled sideways. Button text now wraps
+                 and the columns tighten in that range only. One rule added at the end of the style block.
     2026-12-15 — FAQ BAND WIDTH FIX (site-wide): the FAQ band no longer makes the page scroll sideways by a few
                  pixels on desktop. One override rule added at the end of the style block; the band looks the
                  same. No existing rule, markup, copy, schema or script changed.
@@ -258,13 +265,17 @@
        overrides only; no earlier rule was edited. Full size at 1280px and up; smaller links 1024 to 1279;
        compact (no logo text) 769 to 1023; menu button 641 to 768; 640px and below untouched. */
     .nav-inner{max-width:1240px}
-    @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
-    @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
-    @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
+    @media(min-width:1023.02px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
+    @media(min-width:768.02px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:640.02px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
     /* FAQ BAND WIDTH FIX (2026-12-15): the band was set to 100vw, which includes the scrollbar, so desktop pages
        scrolled sideways by a few pixels. The band is a direct child of body, which is already full width,
        so it needs no breakout. Additive override; the earlier .faq-section rules are untouched. */
     .faq-section{left:auto;right:auto;margin-left:0;margin-right:0;width:auto}
+    /* FOOTER FIT FIX (2026-12-16): from just above 760px (where this footer stacks) up to 900px wide, the three footer
+       buttons did not fit their columns and the page scrolled sideways. In that range the columns may now
+       shrink, the button text may wrap, and the column padding is 16px. Additive; no earlier rule edited. */
+    @media(min-width:760.02px) and (max-width:900px){.footer-cta-1,.footer-cta-2,.footer-cta-3{min-width:0}.footer-cta-btn{white-space:normal;text-align:center}.footer-col,.footer-cta-1,.footer-cta-2,.footer-cta-3{padding-left:16px;padding-right:16px}.footer-col-1,.footer-cta-1{padding-left:0}.footer-col-3,.footer-cta-3{padding-right:0}}
   </style>
 </head>
 <body>

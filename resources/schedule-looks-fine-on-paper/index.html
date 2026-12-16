@@ -3,9 +3,16 @@
   resources/schedule-looks-fine-on-paper/index.html
   Shiftwork Solutions LLC — Trending Topic Article
   URL: /resources/schedule-looks-fine-on-paper/
-  Created: 2026-04-04 | Last Updated: 2026-12-15
+  Created: 2026-04-04 | Last Updated: 2026-12-16
 
   CHANGE LOG:
+    2026-12-16 — NAV FIT FIX, boundary correction: the three screen-width steps added on 2026-12-15 now start at
+                 640.02, 768.02 and 1023.02px (were 641, 769 and 1024px). On displays scaled to 125% a window can be
+                 a fraction of a pixel wide of a whole number, and in that 1px gap no step applied, so the full-size
+                 menu overflowed. Three numbers changed inside the NAV FIT FIX block; nothing else.
+    2026-12-16 — FOOTER FIT FIX: on tablet-width screens (just above the width where this footer stacks, up to
+                 900px) the three footer buttons did not fit and the page scrolled sideways. Button text now wraps
+                 and the columns tighten in that range only. One rule added at the end of the style block.
     2026-12-15 — FAQ BAND WIDTH FIX (site-wide): the FAQ band no longer makes the page scroll sideways by a few
                  pixels on desktop. One override rule added at the end of the style block; the band looks the
                  same. No existing rule, markup, copy, schema or script changed.
@@ -273,13 +280,17 @@
        overrides only; no earlier rule was edited. Full size at 1280px and up; smaller links 1024 to 1279;
        compact (no logo text) 769 to 1023; menu button 641 to 768; 640px and below untouched. */
     .nav-inner{max-width:1240px}
-    @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
-    @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
-    @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
+    @media(min-width:1023.02px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
+    @media(min-width:768.02px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:640.02px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
     /* FAQ BAND WIDTH FIX (2026-12-15): the band was set to 100vw, which includes the scrollbar, so desktop pages
        scrolled sideways by a few pixels. The band is a direct child of body, which is already full width,
        so it needs no breakout. Additive override; the earlier .faq-section rules are untouched. */
     .faq-section{left:auto;right:auto;margin-left:0;margin-right:0;width:auto}
+    /* FOOTER FIT FIX (2026-12-16): from just above 760px (where this footer stacks) up to 900px wide, the three footer
+       buttons did not fit their columns and the page scrolled sideways. In that range the columns may now
+       shrink, the button text may wrap, and the column padding is 16px. Additive; no earlier rule edited. */
+    @media(min-width:760.02px) and (max-width:900px){.footer-cta-1,.footer-cta-2,.footer-cta-3{min-width:0}.footer-cta-btn{white-space:normal;text-align:center}.footer-col,.footer-cta-1,.footer-cta-2,.footer-cta-3{padding-left:16px;padding-right:16px}.footer-col-1,.footer-cta-1{padding-left:0}.footer-col-3,.footer-cta-3{padding-right:0}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can a shift schedule look fine on paper but still be costing the operation?", "acceptedAnswer": {"@type": "Answer", "text": "Schedule problems compound invisibly. A schedule that covers all 168 hours of the week may still carry overtime that’s higher than the operation actually needs, drive turnover that gets blamed on the labor market, and produce chronic understaffing on night shifts. None of these costs appears as a single alarming line item in any given month — which is exactly why the compounding persists for years."}}, {"@type": "Question", "name": "What are the most common rationalizations for keeping a broken schedule?", "acceptedAnswer": {"@type": "Answer", "text": "The four most common are: our overtime has always been high, turnover is a labor market issue, employees are used to the schedule, and we tried to change it once and it didn’t work. Each sounds reasonable. Each is typically insufficient. “Used to” isn’t the same as satisfied. The labor market sets a floor, but the schedule determines where above that floor you land. And a failed implementation is usually a process failure, not evidence the schedule was fine."}}, {"@type": "Question", "name": "Why does schedule design affect turnover even when employees don’t mention it in exit interviews?", "acceptedAnswer": {"@type": "Answer", "text": "Most employees don’t frame their dissatisfaction as a schedule complaint — they cite personal reasons, better offers, the commute. But the schedule is often the underlying driver. If you dig into when people leave, which shifts have the highest attrition, and what the common thread is among the employees who stay, a pattern emerges. Because the cost doesn’t appear in the overtime line item, it rarely gets connected to the schedule in post-mortem conversations."}}, {"@type": "Question", "name": "How do night shift coverage problems become self-reinforcing?", "acceptedAnswer": {"@type": "Answer", "text": "A shift structure that doesn’t account for the different preferences and lifestyle realities of night workers produces chronic understaffing on nights. The typical response is to mandate overtime for day-shift employees who don’t want it. That mandate accelerates day-shift attrition, which creates more coverage pressure, which requires more mandatory overtime. The cycle feeds itself and grows over time — and it started with the schedule."}}, {"@type": "Question", "name": "When is the right time to review a shift schedule?", "acceptedAnswer": {"@type": "Answer", "text": "There’s rarely a compelling reason to change a schedule right now, and there’s almost always a reason to wait. A contract renewal, a new facility manager, the holiday season, Q1 pressure — the logic of delay is inexhaustible. Each year of delay is another year of compounding costs in overtime, recruiting, and replacement training. The question worth asking isn’t “is there a perfect moment” — it’s “what is the current schedule quietly costing, and is that more than the disruption of changing it.”"}}]}</script>
 </head>

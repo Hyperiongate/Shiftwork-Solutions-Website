@@ -3,10 +3,13 @@
   Shiftwork Solutions LLC — Homepage
   File: index.html
   Created: March 31, 2026
-  Last updated: December 8, 2026
+  Last updated: December 16, 2026
   Author: Claude for Jim @ Shiftwork Solutions LLC
 
   CHANGE LOG:
+    2026-12-16 — FOOTER FIT FIX: on tablet-width screens (just above the width where this footer stacks, up to
+                 900px) the three footer buttons did not fit and the page scrolled sideways. Button text now wraps
+                 and the columns tighten in that range only. One rule added at the end of the style block.
     2026-12-08 — TEAM: a partner has retired and is no longer shown. Team section now has two cards (grid set to
                  two columns, centered, max-width 760px; mobile rules unchanged) and its heading reads "Partner-
                  Led. Deep Expertise from Day One." Jim's card and schema description reworded ("helped build the
@@ -1158,6 +1161,10 @@
       /* Section label */
       .section-label{font-size:0.68rem;}
     }
+    /* FOOTER FIT FIX (2026-12-16): from just above 760px (where this footer stacks) up to 900px wide, the three footer
+       buttons did not fit their columns and the page scrolled sideways. In that range the columns may now
+       shrink, the button text may wrap, and the column padding is 16px. Additive; no earlier rule edited. */
+    @media(min-width:760.02px) and (max-width:900px){.footer-cta-1,.footer-cta-2,.footer-cta-3{min-width:0}.footer-cta-btn{white-space:normal;text-align:center}.footer-col,.footer-cta-1,.footer-cta-2,.footer-cta-3{padding-left:16px;padding-right:16px}.footer-col-1,.footer-cta-1{padding-left:0}.footer-col-3,.footer-cta-3{padding-right:0}}
   </style>
 </head>
 <body>
