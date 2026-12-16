@@ -6,6 +6,9 @@
   Created: 2026-10-30 | Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 - FAQ BAND WIDTH FIX (site-wide): the FAQ band no longer makes the page scroll sideways by a few
+                 pixels on desktop. One override rule added at the end of the style block; the band looks the
+                 same. No existing rule, markup, copy, schema or script changed.
     2026-12-15 - NAV FIT FIX (site-wide, 77 pages): the top bar is now 1,240px wide so the logo, links and
                  "Book a Free Meeting" button fit inside it, and the menu shrinks in steps on narrower
                  screens (smaller links below 1280px, no logo text below 1024px, menu button below 769px)
@@ -260,6 +263,10 @@
     @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
     @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
     @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
+    /* FAQ BAND WIDTH FIX (2026-12-15): the band was set to 100vw, which includes the scrollbar, so desktop pages
+       scrolled sideways by a few pixels. The band is a direct child of body, which is already full width,
+       so it needs no breakout. Additive override; the earlier .faq-section rules are untouched. */
+    .faq-section{left:auto;right:auto;margin-left:0;margin-right:0;width:auto}
   </style>
 </head>
 <body>

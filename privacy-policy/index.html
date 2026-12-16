@@ -2,9 +2,14 @@
   privacy-policy/index.html
   Shiftwork Solutions LLC — Privacy Policy
   Created: 2026-04-28
-  Last Updated: 2026-12-08
+  Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 — NAV FIT FIX: the "Book a Free Meeting" button no longer runs off the right edge between 641 and
+                 about 960px (compact bar 769 to 1040px, menu button at 768px and below). PHONE MENU: the menu
+                 button had no script, so it did nothing; it now opens the menu (ids mobileToggle / navLinks,
+                 small script before </body>). Not changed: the booking link on this page still points to
+                 go.oncehub.com, unlike the rest of the site; flagged to Jim.
     2026-12-08 — Earlier notes in this comment were edited so they no longer name the retired partner. Nothing
                  visible changed.
     2026-12-01 — Footer "Take the Free Assessment" button now links to the shift-work.com address instead of the
@@ -191,6 +196,12 @@
     .thomas-float-cta{display:block;font-family:Arial,sans-serif;font-size:9px;font-weight:700;color:#fff;background:var(--mid-blue);border-radius:3px;padding:4px 6px;text-transform:uppercase;letter-spacing:.05em;transition:background .15s}
     .thomas-float:hover .thomas-float-cta{background:#5a9fd4}
     @media(max-width:768px){.thomas-float{display:none}}
+    /* NAV FIT FIX (2026-12-15): below about 960px the button ran off the right edge, and the phone menu button had
+       no script behind it, so the menu could not be opened. Additive overrides only. Compact bar (no logo
+       text) 769 to 1040px; menu button 768px and below, now working (ids on the button and list, script
+       at the end of the page). */
+    @media(min-width:769px) and (max-width:1040px){.nav-logo-text{display:none}.nav-inner{gap:14px}.nav-links{margin-left:0}.nav-links a{padding:6px 7px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(max-width:768px){.nav-links{display:none;margin-left:0}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-links a{display:block;font-size:16px;padding:12px 20px}}
   </style>
 </head>
 <body>
@@ -205,7 +216,7 @@
       <img src="/images/clear_bkgr_logo_2.png" alt="Shiftwork Solutions LLC logo" width="32" height="32">
       <span class="nav-logo-text">SHIFTWORK SOLUTIONS</span>
     </a>
-    <ul class="nav-links" role="list">
+    <ul class="nav-links" id="navLinks" role="list">
       <li><a href="/">Home</a></li>
       <li><a href="/services/">Our Services</a></li>
       <li><a href="/resources/">Resources</a></li>
@@ -216,7 +227,7 @@
     <div class="nav-cta-wrap">
       <a href="https://go.oncehub.com/ShiftworkSolutionsLLC?ismsaljsauthenabled=true" class="nav-cta-btn" target="_blank" rel="noopener">Book a Free Meeting</a>
     </div>
-    <button class="mobile-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -458,6 +469,11 @@
     });
   };
 })();
+</script>
+
+<script>
+/* MOBILE MENU (added 2026-12-15): same toggle the other pages use. */
+document.getElementById('mobileToggle').addEventListener('click',function(){var n=document.getElementById('navLinks');var open=n.style.display==='flex';if(open){n.style.display='none';}else{n.style.display='flex';n.style.flexDirection='column';n.style.alignItems='stretch';n.style.position='absolute';n.style.top='56px';n.style.left='0';n.style.right='0';n.style.background='#fff';n.style.borderBottom='1px solid #e0e0e0';n.style.padding='8px 0';n.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)';n.style.zIndex='99';}});
 </script>
 
 </body>
