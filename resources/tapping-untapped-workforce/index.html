@@ -3,9 +3,14 @@
   resources/tapping-untapped-workforce/index.html
   Shiftwork Solutions LLC — Trending Topic Article
   URL: /resources/tapping-untapped-workforce/
-  Created: 2026-04-04 | Last Updated: 2026-12-08
+  Created: 2026-04-04 | Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 — NAV FIT FIX (site-wide, 77 pages): the top bar is now 1,240px wide so the logo, links and
+                 "Book a Free Meeting" button fit inside it, and the menu shrinks in steps on narrower
+                 screens (smaller links below 1280px, no logo text below 1024px, menu button below 769px)
+                 so the button no longer runs off the right edge. CSS added at the end of the style block;
+                 no existing rule, markup, copy, schema or script changed. 640px and below is untouched.
     2026-12-08 — AUTHOR: this page was credited to a partner who has retired. Per Jim it is now credited to Jim
                  Dillingham: visible byline and author meta, Article schema author (Person @id /our_team/#jim).
                  Earlier notes in this comment were edited so they no longer name the retired partner.
@@ -304,6 +309,14 @@
       .pull-quote-mark{font-size:56px;}
       .pull-quote{gap:8px;}
     }
+    /* NAV FIT FIX (2026-12-15): the logo, six links and the Book a Free Meeting button need about 1,210px, but the bar
+       allowed 1,100, so the button hung past the bar and ran off screen below about 1,265px wide. Additive
+       overrides only; no earlier rule was edited. Full size at 1280px and up; smaller links 1024 to 1279;
+       compact (no logo text) 769 to 1023; menu button 641 to 768; 640px and below untouched. */
+    .nav-inner{max-width:1240px}
+    @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
+    @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can manufacturers attract workers who have childcare barriers?", "acceptedAnswer": {"@type": "Answer", "text": "Rather than building onsite daycare — which is costly and can create fairness perceptions — more practical approaches include broadening the benefits package so childcare support sits alongside other perks, and implementing summer swap programs that pair parents needing reduced summer hours with students seeking seasonal income. Both approaches maintain production coverage without adding permanent headcount."}}, {"@type": "Question", "name": "What is a casual call-in list and how does it help with staffing?", "acceptedAnswer": {"@type": "Answer", "text": "A casual call-in list is an employer-maintained roster of people willing to work occasional shifts — an alternative to relying solely on temp agencies. It provides a flexible staffing cushion while giving local workers extra income opportunities. The key is matching task complexity to worker experience: routine work goes to casual workers, while trained full-timers handle more complex roles."}}, {"@type": "Question", "name": "How can manufacturing operations attract Gen Z workers?", "acceptedAnswer": {"@type": "Answer", "text": "A meaningful share of Gen Z is moving toward the trades, driven by concerns about AI displacing white-collar work and the appeal of immediate earning potential without significant student debt. Operations that partner with trade schools, offer structured on-the-job training, provide clear career pathways, and offer schedule predictability through fixed shifts with visible seniority progression are already capturing this talent."}}, {"@type": "Question", "name": "What is a summer swap program in manufacturing?", "acceptedAnswer": {"@type": "Answer", "text": "A summer swap pairs parents who need reduced hours during summer months with students looking for seasonal work and income. Each group gets what they need, and production coverage is maintained without adding permanent headcount or increasing overall labor costs."}}, {"@type": "Question", "name": "Why do workforce expansion strategies require deliberate design rather than improvisation?", "acceptedAnswer": {"@type": "Answer", "text": "Because the details determine whether a good idea actually works in a production environment. Structuring a summer swap without disrupting production flow requires understanding your coverage model. Setting pay policies that support casual workers while maintaining fairness for full-timers requires cost modeling. The operations that succeed design the flexibility deliberately and model the cost implications in advance."}}]}</script>
 </head>

@@ -3,9 +3,14 @@
   resources/shift-work-benchmarks/index.html
   Shiftwork Solutions LLC — Shift Work Statistics (survey benchmarks)
   URL: /resources/shift-work-benchmarks/
-  Created: 2026-10-15 | Last Updated: 2026-12-01
+  Created: 2026-10-15 | Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 — NAV FIT FIX (site-wide, 77 pages): the top bar is now 1,240px wide so the logo, links and
+                 "Book a Free Meeting" button fit inside it, and the menu shrinks in steps on narrower
+                 screens (smaller links below 1280px, no logo text below 1024px, menu button below 769px)
+                 so the button no longer runs off the right edge. CSS added at the end of the style block;
+                 no existing rule, markup, copy, schema or script changed. 640px and below is untouched.
     2026-12-01 — Footer "Take the Free Assessment" button now links to the shift-work.com address instead of the
                  www address (same page; one address site-wide). Nothing visible changed.
     2026-10-15 — Initial build (Phase 4 of the SEO+GEO audit, approved by Jim 2026-10-15).
@@ -253,6 +258,14 @@
       .engage-nl-btn{width:100%;}
       .pull-quote-mark{font-size:56px;}
     }
+    /* NAV FIT FIX (2026-12-15): the logo, six links and the Book a Free Meeting button need about 1,210px, but the bar
+       allowed 1,100, so the button hung past the bar and ran off screen below about 1,265px wide. Additive
+       overrides only; no earlier rule was edited. Full size at 1280px and up; smaller links 1024 to 1279;
+       compact (no logo text) 769 to 1023; menu button 641 to 768; 640px and below untouched. */
+    .nav-inner{max-width:1240px}
+    @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
+    @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
   </style>
 </head>
 <body>

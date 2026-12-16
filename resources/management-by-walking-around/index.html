@@ -3,9 +3,14 @@
   resources/management-by-walking-around/index.html
   Shiftwork Solutions LLC — Trending Topic Article
   URL: /resources/management-by-walking-around/
-  Created: 2026-04-04 | Last Updated: 2026-12-08
+  Created: 2026-04-04 | Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 — NAV FIT FIX (site-wide, 77 pages): the top bar is now 1,240px wide so the logo, links and
+                 "Book a Free Meeting" button fit inside it, and the menu shrinks in steps on narrower
+                 screens (smaller links below 1280px, no logo text below 1024px, menu button below 769px)
+                 so the button no longer runs off the right edge. CSS added at the end of the style block;
+                 no existing rule, markup, copy, schema or script changed. 640px and below is untouched.
     2026-12-08 — Earlier notes in this comment were edited so they no longer name the retired partner. Nothing
                  visible changed.
     2026-12-01 — Footer "Take the Free Assessment" button now links to the shift-work.com address instead of the
@@ -317,6 +322,14 @@
       .engage-nl-input{min-width:0;width:100%;}
       .engage-nl-btn{width:100%;}
     }
+    /* NAV FIT FIX (2026-12-15): the logo, six links and the Book a Free Meeting button need about 1,210px, but the bar
+       allowed 1,100, so the button hung past the bar and ran off screen below about 1,265px wide. Additive
+       overrides only; no earlier rule was edited. Full size at 1280px and up; smaller links 1024 to 1279;
+       compact (no logo text) 769 to 1023; menu button 641 to 768; 640px and below untouched. */
+    .nav-inner{max-width:1240px}
+    @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
+    @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Management by Walking Around (MBWA) in manufacturing?", "acceptedAnswer": {"@type": "Answer", "text": "MBWA is a leadership practice where managers and plant leaders spend regular, unstructured time on the production floor — greeting employees, observing operations, listening to concerns, and being visibly present. It requires no budget or strategy session, just the willingness to show up, listen, and engage. In shift operations, it is one of the most reliable indicators of workforce engagement and overall facility performance."}}, {"@type": "Question", "name": "Why does management visibility matter more in shift operations than in office environments?", "acceptedAnswer": {"@type": "Answer", "text": "Shift workers — particularly those on nights and weekends — often feel invisible to leadership. When management is never present during their shifts, workers conclude that their contributions are not valued. This perception drives disengagement, attendance problems, and turnover. Visible leadership on all shifts signals that the operation values every crew equally."}}, {"@type": "Question", "name": "How does leadership absence affect plant performance?", "acceptedAnswer": {"@type": "Answer", "text": "Facilities where leadership is disconnected from the floor consistently show higher turnover, worse attendance, lower quality metrics, and poorer housekeeping. Employee concerns go unheard, small problems compound into larger ones, and the workforce disengages from the operation’s success."}}, {"@type": "Question", "name": "Does MBWA mean managers should be monitoring or supervising workers on the floor?", "acceptedAnswer": {"@type": "Answer", "text": "No — the purpose is presence and connection, not surveillance. Employees want management on the floor because it shows that leadership sees their contributions, not because they need to be watched. The most effective practitioners greet workers by name, ask about their lives, listen to concerns, and follow up on issues raised in previous conversations."}}, {"@type": "Question", "name": "How does management presence connect to employee retention in manufacturing?", "acceptedAnswer": {"@type": "Answer", "text": "People don’t just quit jobs — they quit managers. In a labor market where skilled workers are hard to find and harder to keep, the quality of the relationship between leadership and the workforce is a direct driver of retention. Operations where leaders are visible, accessible, and genuinely interested in their people retain workers at significantly higher rates."}}]}</script>
 </head>

@@ -8,6 +8,11 @@
   Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 — NAV FIT FIX (site-wide, 77 pages): the top bar is now 1,240px wide so the logo, links and
+                 "Book a Free Meeting" button fit inside it, and the menu shrinks in steps on narrower
+                 screens (smaller links below 1280px, no logo text below 1024px, menu button below 769px)
+                 so the button no longer runs off the right edge. CSS added at the end of the style block;
+                 no existing rule, markup, copy, schema or script changed. 640px and below is untouched.
     2026-12-15 — RELATED READING: added a link to the new /resources/manufacturing-shift-schedule-examples/
                  page (first in the list). One list item added. Schema dateModified set to 2026-12-15.
                  Nothing else changed.
@@ -495,6 +500,14 @@
     .bm-list a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}.bm-list a:hover{color:var(--orange)}
     .related-links{max-width:var(--max-width);margin:0 auto;padding:8px var(--page-pad) 48px}.related-links h2{font-size:21px;font-weight:700;color:var(--body-text);line-height:1.3;margin:0 0 14px}
     @media(max-width:640px){.related-links{padding-left:20px;padding-right:20px}}
+    /* NAV FIT FIX (2026-12-15): the logo, six links and the Book a Free Meeting button need about 1,210px, but the bar
+       allowed 1,100, so the button hung past the bar and ran off screen below about 1,265px wide. Additive
+       overrides only; no earlier rule was edited. Full size at 1280px and up; smaller links 1024 to 1279;
+       compact (no logo text) 769 to 1023; menu button 641 to 768; 640px and below untouched. */
+    .nav-inner{max-width:1240px}
+    @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
+    @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
   </style>
 </head>
 <body>

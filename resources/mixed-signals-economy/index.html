@@ -3,9 +3,14 @@
   resources/mixed-signals-economy/index.html
   Shiftwork Solutions LLC — Trending Topic Article
   URL: /resources/mixed-signals-economy/
-  Created: 2026-04-04 | Last Updated: 2026-12-08
+  Created: 2026-04-04 | Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 — NAV FIT FIX (site-wide, 77 pages): the top bar is now 1,240px wide so the logo, links and
+                 "Book a Free Meeting" button fit inside it, and the menu shrinks in steps on narrower
+                 screens (smaller links below 1280px, no logo text below 1024px, menu button below 769px)
+                 so the button no longer runs off the right edge. CSS added at the end of the style block;
+                 no existing rule, markup, copy, schema or script changed. 640px and below is untouched.
     2026-12-08 — AUTHOR: this page was credited to a partner who has retired. Per Jim it is now credited to Jim
                  Dillingham: visible byline and author meta, Article schema author (Person @id /our_team/#jim).
                  PULL QUOTE: the quote signed by the retired partner is now attributed to Jim Dillingham (rule
@@ -337,6 +342,14 @@
       .bridge-stripe{padding:22px 16px;}
       .footer-prefooter{padding:24px 16px;}
     }
+    /* NAV FIT FIX (2026-12-15): the logo, six links and the Book a Free Meeting button need about 1,210px, but the bar
+       allowed 1,100, so the button hung past the bar and ran off screen below about 1,265px wide. Additive
+       overrides only; no earlier rule was edited. Full size at 1280px and up; smaller links 1024 to 1279;
+       compact (no logo text) 769 to 1023; menu button 641 to 768; 640px and below untouched. */
+    .nav-inner{max-width:1240px}
+    @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
+    @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is manufacturing output growing while employment remains under pressure?", "acceptedAnswer": {"@type": "Answer", "text": "The ISM Manufacturing PMI has been in expansion for three consecutive months, and manufacturers added 15,000 jobs in March. But the ISM employment sub-index remains in contraction, and the sector is still down a net 7,000 jobs year-to-date. ISM chair Susan Spence explained the posture directly: companies are holding headcount steady and increasing overtime rather than hiring into an uncertain demand environment. That’s a rational short-term response — but it leaves no room to move in either direction without strain."}}, {"@type": "Question", "name": "What is the oil shock actually doing to manufacturing costs?", "acceptedAnswer": {"@type": "Answer", "text": "The BLS March CPI report showed energy prices rising 10.9% in a single month — the largest increase since 2005 — with gasoline up 21.2%, the largest monthly jump on record. Higher energy costs feed directly into materials, chemicals, logistics, and supplier pricing — categories that manufacturers absorb whether or not they can pass them through to customers. The EIA expects elevated prices to persist through late 2026 even under optimistic assumptions."}}, {"@type": "Question", "name": "If demand is resilient, why does this moment require a more deliberate workforce strategy?", "acceptedAnswer": {"@type": "Answer", "text": "Because demand resilience and margin pressure can coexist — and in the current environment, they are. Input costs are rising faster than most operations can pass through to customers. Consumer confidence is at a historic low, and economists are warning that the gap between how consumers feel and how they spend won’t stay wide indefinitely. A workforce strategy built only on activity readings will be caught flat-footed by the margin and demand dynamics. One designed with flexibility in both directions is positioned regardless of which signal proves dominant."}}, {"@type": "Question", "name": "What does workforce flexibility actually mean for 24/7 operations?", "acceptedAnswer": {"@type": "Answer", "text": "It means knowing how much of your current coverage depends on overtime versus scheduled headcount — and whether that ratio is intentional. It means understanding your workforce’s actual overtime preferences (roughly 20% want all available hours, 20% want none, 60% will do their fair share) and designing distribution policies accordingly. And it means having a schedule architecture that can scale up or down without a complete redesign — the same answer whether the second half of 2026 brings demand growth, a consumer pullback, or sustained cost pressure."}}, {"@type": "Question", "name": "How should operations leaders respond to contradictory economic signals?", "acceptedAnswer": {"@type": "Answer", "text": "By reading them together rather than in isolation. Solid PMI and payroll numbers do not cancel out worsening inflation and margin pressure — they coexist with them. The right response isn’t paralysis, and it isn’t optimism based on the headline numbers alone. It’s using this period to examine what your current schedule and staffing architecture can actually handle, model your exposure in both directions, and build flexibility before conditions force a reactive decision."}}]}</script>
 </head>

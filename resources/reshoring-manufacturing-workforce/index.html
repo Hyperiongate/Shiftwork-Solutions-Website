@@ -3,9 +3,14 @@
   resources/reshoring-manufacturing-workforce/index.html
   Shiftwork Solutions LLC — Trending Topic Article
   URL: /resources/reshoring-manufacturing-workforce/
-  Created: 2026-04-04 | Last Updated: 2026-12-08
+  Created: 2026-04-04 | Last Updated: 2026-12-15
 
   CHANGE LOG:
+    2026-12-15 — NAV FIT FIX (site-wide, 77 pages): the top bar is now 1,240px wide so the logo, links and
+                 "Book a Free Meeting" button fit inside it, and the menu shrinks in steps on narrower
+                 screens (smaller links below 1280px, no logo text below 1024px, menu button below 769px)
+                 so the button no longer runs off the right edge. CSS added at the end of the style block;
+                 no existing rule, markup, copy, schema or script changed. 640px and below is untouched.
     2026-12-08 — Earlier notes in this comment were edited so they no longer name the retired partner. Nothing
                  visible changed.
     2026-12-01 — Footer "Take the Free Assessment" button now links to the shift-work.com address instead of the
@@ -309,6 +314,14 @@
       .engage-nl-input{min-width:0;width:100%;}
       .engage-nl-btn{width:100%;}
     }
+    /* NAV FIT FIX (2026-12-15): the logo, six links and the Book a Free Meeting button need about 1,210px, but the bar
+       allowed 1,100, so the button hung past the bar and ran off screen below about 1,265px wide. Additive
+       overrides only; no earlier rule was edited. Full size at 1280px and up; smaller links 1024 to 1279;
+       compact (no logo text) 769 to 1023; menu button 641 to 768; 640px and below untouched. */
+    .nav-inner{max-width:1240px}
+    @media(min-width:1024px) and (max-width:1279px){.nav-links>li>a{font-size:16px;padding:16px 10px}.nav-logo-text{font-size:16px}.nav-logo{margin-right:18px}}
+    @media(min-width:769px) and (max-width:1023px){.nav-links>li>a{font-size:14px;padding:16px 8px}.nav-logo-text{display:none}.nav-logo{margin-right:14px}.nav-cta-btn{font-size:12px;padding:6px 10px}}
+    @media(min-width:641px) and (max-width:768px){.nav-links{display:none}.nav-cta-wrap{display:none}.mobile-toggle{display:block}.nav-logo-text{font-size:16px}.nav-links>li>a{font-size:16px;padding:12px 20px}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the biggest workforce challenge when reshoring manufacturing to the U.S.?", "acceptedAnswer": {"@type": "Answer", "text": "The geographic mismatch between where it makes sense to locate a facility on paper and where the workforce you need actually lives. A region with favorable tax incentives and available industrial land may have a manufacturing labor market already saturated by existing employers. This mismatch doesn’t appear in national unemployment figures — it surfaces six months after groundbreaking when recruiting targets are being missed."}}, {"@type": "Question", "name": "Why does the shift schedule matter for recruiting at a new manufacturing facility?", "acceptedAnswer": {"@type": "Answer", "text": "In a competitive regional labor market, your shift schedule is either a recruiting asset or a liability. More than 80% of shift workers prefer fixed shifts over rotating schedules. A facility offering predictable days off and a clear path to preferred hours through seniority has a meaningful advantage over competitors requiring unpredictable rotations."}}, {"@type": "Question", "name": "What is the greenfield advantage for shift scheduling and why does it disappear?", "acceptedAnswer": {"@type": "Answer", "text": "New facilities have a clean slate — no incumbent schedule to defend and no entrenched workforce expectations. But this advantage is time-limited. Within the first year, workers organize their lives around whatever schedule you launch with. Changing the schedule later means disrupting arrangements that have become load-bearing in people’s lives, producing resistance regardless of how well-designed the new schedule is."}}, {"@type": "Question", "name": "When should workforce planning start for a reshored or greenfield facility?", "acceptedAnswer": {"@type": "Answer", "text": "During site selection — not after the building is designed. The most common mistake is treating workforce strategy as a downstream decision. Labor market analysis should run alongside real estate and incentive analysis. Shift structure should inform facility layout decisions. Staffing economics should be modeled before the first hire."}}, {"@type": "Question", "name": "How does schedule design affect total labor cost at a new facility?", "acceptedAnswer": {"@type": "Answer", "text": "The schedule determines your overtime profile, crew size requirements, absenteeism exposure, and recruiting and retention costs. A schedule that looks lean on headcount often carries hidden overtime costs. The relationship between schedule design and total labor cost is not intuitive, and the difference between a well-designed and poorly-designed schedule for the same operation can be substantial."}}]}</script>
 </head>
