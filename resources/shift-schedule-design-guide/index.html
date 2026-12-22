@@ -5,9 +5,13 @@
   URL: /resources/shift-schedule-design-guide/
 
   Created:      2026-04-02
-  Last Updated: 2026-12-16
+  Last Updated: 2026-12-22
 
   CHANGE LOG:
+    2026-12-22 — EMAIL GATE ON THE PDF DOWNLOAD (per Jim): added one script include, /js/guide-gate.js, directly
+                 after the event-tracker include. The first click on the PDF download tab now opens a short email
+                 form (see the notes at the top of that file). The PDF link itself, layout, styles, copy and schema
+                 are unchanged.
     2026-12-16 — NAV FIT FIX, boundary correction: the three screen-width steps added on 2026-12-15 now start at
                  640.02, 768.02 and 1023.02px (were 641, 769 and 1024px). On displays scaled to 125% a window can be
                  a fraction of a pixel wide of a whole number, and in that 1px gap no step applied, so the full-size
@@ -124,6 +128,7 @@
 
   <!-- ── CUSTOM EVENT TRACKER ── -->
   <script src="/js/event-tracker.js"></script>
+  <script src="/js/guide-gate.js" defer></script>
 
   <!-- ── PLAUSIBLE ANALYTICS ── -->
   <script async src="https://plausible.io/js/pa-sH0BT-KFFBE-QL0g-zuyZ.js"></script>
