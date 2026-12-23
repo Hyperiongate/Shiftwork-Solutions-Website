@@ -6,6 +6,15 @@
  * Author: Claude for Jim @ Shiftwork Solutions LLC
  *
  * CHANGE LOG:
+ *   2026-12-22  (v2) EVERY DOWNLOAD IS NOW SAVED, per Jim. The form posts to the
+ *               Orchestrator's new endpoint POST /api/site-leads/guide-download
+ *               instead of the newsletter endpoint, with the visitor's
+ *               newsletter choice. The Orchestrator saves the lead, emails Jim,
+ *               and adds the address to the newsletter list only when the box
+ *               is ticked. Before this, an unticked box meant nothing was kept.
+ *               The small print under the form was reworded to match. Nothing
+ *               else changed: same form, same "never block a download" rule.
+ *               NEEDS: the Orchestrator's routes/site_leads.py to be live first.
  *   2026-12-22  First version. Per Jim: a visitor gives an email address before a
  *               guide PDF opens, with a ticked "send me the newsletter" box so that
  *               anyone who leaves it ticked has asked to hear from us.
@@ -17,14 +26,13 @@
  *   who has done this once is not asked again in the same browser.
  *
  * WHAT IS SAVED, AND WHERE:
- *   - Box ticked (the default): the email is sent to the AI Swarm Orchestrator's
- *     existing newsletter endpoint (POST /api/newsletter/subscribe) with
- *     source "guide-download:<pdf name>", so the subscriber list shows which
- *     guide brought the person in. The honeypot and timestamp fields that the
- *     endpoint already checks are sent too.
- *   - Box unticked: nothing is sent and the email is NOT kept anywhere. Keeping
- *     those addresses needs a new table and endpoint in the Orchestrator; the
- *     newsletter endpoint must not be used for someone who declined it.
+ *   - Every submitted email is sent to the AI Swarm Orchestrator
+ *     (POST /api/site-leads/guide-download) with the guide's name, the page
+ *     address, whether the newsletter box was ticked, and the honeypot and
+ *     timestamp fields that endpoint requires. The Orchestrator saves it in its
+ *     site_leads table and emails Jim ("Website lead: Guide download: ...").
+ *   - Box ticked (the default): the Orchestrator also adds the address to the
+ *     newsletter list. Box unticked: it does not.
  *   - Every guide that is actually opened is logged by /js/event-tracker.js as a
  *     "resource_download" event (guide name and link, no email), because the
  *     "Open the guide" button carries data-track="resource_download".
@@ -53,7 +61,7 @@
   'use strict';
 
   // ── Configuration ────────────────────────────────────────────────────
-  var SUBSCRIBE_URL = 'https://ai-swarm-orchestrator.onrender.com/api/newsletter/subscribe';
+  var LEAD_URL = 'https://ai-swarm-orchestrator.onrender.com/api/site-leads/guide-download';
   var TIMEOUT_MS = 8000;
   var STORAGE_KEY = 'sw_guide_access';
   var PDF_PATH = /^\/pdfs\/([^\/]+)\.pdf$/i;
@@ -201,7 +209,7 @@
     var msg = make('p', 'swgg-msg');
     msg.setAttribute('role', 'alert');
 
-    var fine = make('p', 'swgg-fine', 'Your address is used for the newsletter only if the box is ticked. ');
+    var fine = make('p', 'swgg-fine', 'We send the newsletter only if the box is ticked. ');
     var policy = make('a', '', 'Privacy policy');
     policy.href = '/privacy-policy/';
     policy.target = '_blank';
@@ -224,11 +232,9 @@
         return;
       }
       msg.textContent = '';
-      if (!check.checked) { showReady(box); return; }
-
       btn.disabled = true;
       btn.textContent = 'One moment...';
-      subscribe(value, hp.value, function (result, serverMessage) {
+      sendLead(value, check.checked, hp.value, function (result, serverMessage) {
         if (result === 'rejected') {
           btn.disabled = false;
           btn.textContent = 'Get the guide';
@@ -307,9 +313,9 @@
     }
   }
 
-  // ── Send the email to the newsletter endpoint ────────────────────────
+  // ── Send the email to the Orchestrator ───────────────────────────────
   // done('ok') | done('rejected', message) | done('unavailable')
-  function subscribe(email, honeypot, done) {
+  function sendLead(email, optIn, honeypot, done) {
     var finished = false;
     function finish(result, message) {
       if (finished) return;
@@ -321,20 +327,22 @@
 
     try {
       var xhr = new XMLHttpRequest();
-      xhr.open('POST', SUBSCRIBE_URL, true);
+      xhr.open('POST', LEAD_URL, true);
       xhr.setRequestHeader('Content-Type', 'application/json');
       xhr.onreadystatechange = function () {
         if (xhr.readyState !== 4) return;
         var body = {};
         try { body = JSON.parse(xhr.responseText || '{}') || {}; } catch (e) { body = {}; }
-        if (xhr.status === 200 || xhr.status === 201) { finish('ok'); }       // new, or already on the list
+        if (xhr.status === 200 || xhr.status === 201) { finish('ok'); }       // saved, or already saved today
         else if (xhr.status === 400) { finish('rejected', body.error); }      // the address itself was refused
         else { finish('unavailable'); }                                       // our problem, not the visitor's
       };
       xhr.onerror = function () { finish('unavailable'); };
       xhr.send(JSON.stringify({
         email: email,
-        source: ('guide-download:' + current.slug).slice(0, 100),
+        guide: current.slug.toLowerCase(),
+        newsletter_opt_in: optIn === true,
+        page_url: window.location.origin + window.location.pathname,
         honeypot: honeypot || '',
         timestamp: openedAt
       }));
