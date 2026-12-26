@@ -5,12 +5,20 @@
   URL: /newsletter/
 
   Created: April 2, 2026
-  Last updated: 2026-12-16
+  Last updated: 2026-12-26
 
   FORM BACKEND:
       POST https://ai-swarm-orchestrator.onrender.com/api/newsletter/subscribe
 
   CHANGE LOG:
+    2026-12-26 — PAST ISSUES ADDED (per Jim): a new white section under the sign-up card (id="past-issues") lists nine
+                 past newsletters, newest first, each linking to its own page at /newsletter/YYYY-MM/. Text for those
+                 pages came from the Constant Contact account. Additive: one section and its CSS (.nl-archive,
+                 .nl-issue). The sign-up card, form, script, footer and tracking are unchanged. TO ADD A NEW ISSUE:
+                 build its page from an existing issue page, then add one <li class="nl-issue"> at the top of the list,
+                 one <url> in sitemap.xml and one line in llms.txt.
+    2026-12-26 — ASSESSMENT LENGTH: the footer assessment card now says "Four minutes" (was "Five minutes"), matching
+                 the assessment page itself (eight questions, about four minutes). Nothing else changed.
     2026-12-16 — FOOTER FIT FIX: on tablet-width screens (just above the width where this footer stacks, up to
                  900px) the three footer buttons did not fit and the page scrolled sideways. Button text now wraps
                  and the columns tighten in that range only. One rule added at the end of the style block.
@@ -221,6 +229,21 @@
     .newsletter-below a{color:var(--mid-blue);text-decoration:none;font-weight:600}
     .newsletter-below a:hover{color:var(--white)}
 
+    /* ── PAST ISSUES (archive list, added 2026-12-26) ── */
+    .nl-archive{background:var(--white);padding:56px 24px 60px;scroll-margin-top:64px}
+    .nl-archive-inner{max-width:860px;margin:0 auto}
+    .nl-archive-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin-bottom:8px}
+    .nl-archive h2{font-size:26px;line-height:1.25;color:var(--navy);margin-bottom:8px}
+    .nl-archive-sub{font-size:15px;color:var(--text-mid);line-height:1.6;margin-bottom:26px}
+    .nl-issue-list{list-style:none;border-top:1px solid var(--border)}
+    .nl-issue{border-bottom:1px solid var(--border)}
+    .nl-issue a{display:block;padding:18px 4px;text-decoration:none}
+    .nl-issue a:hover{background:var(--light-grey)}
+    .nl-issue-date{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+    .nl-issue-title{display:block;font-size:18px;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:4px}
+    .nl-issue-desc{display:block;font-size:14px;color:var(--text-mid);line-height:1.6}
+    @media(max-width:640px){.nl-archive{padding:40px 18px 44px}.nl-archive h2{font-size:22px}}
+
     /* ── BRIDGE STRIPE ── */
     .bridge-stripe{background:var(--light-grey);border-top:1px solid var(--border-med);border-bottom:1px solid var(--border-med);padding:40px var(--page-pad);text-align:center}
     .bridge-stripe-text{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:.01em}
@@ -390,6 +413,25 @@
   </div>
 </section>
 
+<section class="nl-archive" id="past-issues">
+  <div class="nl-archive-inner">
+    <div class="nl-archive-eyebrow">Past issues</div>
+    <h2>Read What Subscribers Have Received</h2>
+    <p class="nl-archive-sub">The newsletter goes out a few times a year. Each issue is here as it was sent, newest first.</p>
+    <ul class="nl-issue-list">
+      <li class="nl-issue"><a href="/newsletter/2026-10/"><span class="nl-issue-date">October 2026</span><span class="nl-issue-title">The $5M Labor Cost Recovery</span><span class="nl-issue-desc">The $5 million hiding in a distribution center schedule, who really holds back a schedule change, and a reader question on going 24/7.</span></a></li>
+      <li class="nl-issue"><a href="/newsletter/2026-05/"><span class="nl-issue-date">May 2026</span><span class="nl-issue-title">Explore AI's Impact on Operations</span><span class="nl-issue-desc">What AI agents mean for shift scheduling, what Deming would change about your shift schedule, and how to tell when a schedule is overdue for a review.</span></a></li>
+      <li class="nl-issue"><a href="/newsletter/2025-12/"><span class="nl-issue-date">December 2025</span><span class="nl-issue-title">Is Your System Sending Warning Signals?</span><span class="nl-issue-desc">Twenty-six symptoms that a shiftwork system is under strain, a free operations assessment, and why employees belong in schedule change decisions.</span></a></li>
+      <li class="nl-issue"><a href="/newsletter/2025-09/"><span class="nl-issue-date">September 2025</span><span class="nl-issue-title">Not Enough Workers? Look Here</span><span class="nl-issue-desc">Ways to widen the hiring pool in a tight labor market, and how employers should think about the new federal tax break on overtime pay.</span></a></li>
+      <li class="nl-issue"><a href="/newsletter/2025-06/"><span class="nl-issue-date">June 2025</span><span class="nl-issue-title">Overtime Earnings Tax Relief? Find Out</span><span class="nl-issue-desc">Proposals to change how overtime pay is taxed, a tale of two plants and management by walking around, and the 32-hour workweek in 24/7 manufacturing.</span></a></li>
+      <li class="nl-issue"><a href="/newsletter/2025-03/"><span class="nl-issue-date">March 2025</span><span class="nl-issue-title">Survive the Tariff Turbulence with Smart Strategies</span><span class="nl-issue-desc">How shift scheduling helps manufacturers flex with tariffs, non-wage answers to wage pressure, and why a weekend-only crew is rarely the fix.</span></a></li>
+      <li class="nl-issue"><a href="/newsletter/2025-01/"><span class="nl-issue-date">January 2025</span><span class="nl-issue-title">Boosting ROI in Shiftwork Operations</span><span class="nl-issue-desc">Return on investment in shift scheduling projects, overtime fact and fiction, and whether a schedule change needs scheduling software.</span></a></li>
+      <li class="nl-issue"><a href="/newsletter/2024-12/"><span class="nl-issue-date">December 2024</span><span class="nl-issue-title">When Do You Need On-Call Coverage?</span><span class="nl-issue-desc">How on-call systems keep 12-hour shifts covered, the compressed work week, and why changing shift schedules is so difficult.</span></a></li>
+      <li class="nl-issue"><a href="/newsletter/2024-08/"><span class="nl-issue-date">August 2024</span><span class="nl-issue-title">So, What Is the Best Schedule?</span><span class="nl-issue-desc">Why there is no single best shift schedule, Ethan Franklin joins the firm, and best practices in shift work operations.</span></a></li>
+    </ul>
+  </div>
+</section>
+
 <div class="bridge-stripe">
   <div class="bridge-stripe-text">Ready to take the next step?</div>
   <div class="bridge-stripe-sub">Explore our diagnostic tools or stay current with insights from the field.</div>
@@ -401,7 +443,7 @@
       <div class="footer-col footer-col-1">
         <div class="engage-label">FREE ASSESSMENT</div>
         <div class="engage-col-title">Online Shiftwork Operations Assessment</div>
-        <p class="engage-col-desc">Compare your instincts to more than 20,000 shift worker responses. Free. Five minutes. No email required.</p>
+        <p class="engage-col-desc">Compare your instincts to more than 20,000 shift worker responses. Free. Four minutes. No email required.</p>
       </div>
       <div class="footer-col footer-col-2">
         <div class="engage-label">DIAGNOSTIC ARTICLE</div>
