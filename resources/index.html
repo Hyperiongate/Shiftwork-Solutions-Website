@@ -5,9 +5,14 @@
   URL: /resources/
 
   Created:      2026-04-03
-  Last Updated: 2026-12-26
+  Last Updated: 2026-12-31
 
   CHANGE LOG:
+    2026-12-31 — FOCUSED ARTICLES ANCHOR: the Focused Articles section now carries id="focused-articles" so the
+                 breadcrumb on the eight focused articles can link straight to it (their old breadcrumb link,
+                 /resources/focused/, had no page). One id added to the section tag and one style rule
+                 (scroll-margin-top) so the heading clears the top bar. Nothing visible changed; carousel, cards,
+                 copy, schema, links and tracking untouched. dateModified and sitemap lastmod not moved.
     2026-12-26 — ASSESSMENT LENGTH: the footer assessment card now says "Four minutes" (was "Five minutes"), matching
                  the assessment page itself (eight questions, about four minutes). SEARCH TITLE AND DESCRIPTION:
                  Search Console, 2026-04-16 to 2026-12-14: shown 3,110 times, never clicked. The old title was 88
@@ -331,6 +336,7 @@
 
     /* ── FOCUSED ARTICLES CAROUSEL (2026-05-05) ── */
     .focused-section{padding:56px var(--page-pad) 60px;background:var(--light-grey)}
+    .focused-section{scroll-margin-top:16px} /* 2026-12-31: lets /resources/#focused-articles land with the heading clear of the top bar */
     .focused-inner{max-width:var(--max-width);margin:0 auto}
     .focused-header{margin-bottom:32px}
     .focused-carousel-wrap{position:relative;padding:0 4px}
@@ -647,7 +653,7 @@
 </div></section>
 
 <!-- FOCUSED ARTICLES — infinite carousel (replaces static grid, 2026-05-05) -->
-<section class="focused-section"><div class="focused-inner">
+<section class="focused-section" id="focused-articles"><div class="focused-inner">
   <div class="focused-header">
     <div class="section-eyebrow">Targeted Perspectives</div>
     <div class="accent-heading">Focused Articles</div>
